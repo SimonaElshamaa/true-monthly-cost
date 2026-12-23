@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
-import type { PgColumn, PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
+import type { PgColumn } from "drizzle-orm/pg-core";
+import type { Database } from "./client";
 import { areas, homes } from "./schema";
 import { seedAreas, seedHomes } from "./seed-data";
 
@@ -7,9 +8,7 @@ import { seedAreas, seedHomes } from "./seed-data";
  * Adds the demo data. Running it again updates rows with the same slug
  * instead of adding copies. It never deletes anything.
  */
-export async function seedDatabase(
-  db: PgDatabase<PgQueryResultHKT>,
-): Promise<void> {
+export async function seedDatabase(db: Database): Promise<void> {
   // One transaction: either everything is saved or nothing is.
   await db.transaction(async (tx) => {
     const savedAreas = await tx

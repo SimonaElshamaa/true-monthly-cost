@@ -31,6 +31,22 @@ After changing `src/db/schema.ts`, run `npm run db:generate` to create a new
 migration file in `drizzle/`. The tests use an in-memory PostgreSQL, so they
 don't need Neon.
 
+## API
+
+The GraphQL API is at `/api/graphql`. While `npm run dev` is running, open
+http://localhost:3000/api/graphql to try queries in the browser:
+
+```graphql
+{
+  homes(filter: { maxPriceSek: 2000000 }) {
+    title
+    monthlyCost(downPaymentPercent: 15, interestRatePercent: 4) {
+      totalSek
+    }
+  }
+}
+```
+
 ## Checks
 
 ```bash

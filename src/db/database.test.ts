@@ -1,23 +1,18 @@
-import { PGlite } from "@electric-sql/pglite";
 import { eq } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/pglite";
-import { migrate } from "drizzle-orm/pglite/migrator";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { areas, homes } from "./schema";
 import { seedHomes } from "./seed-data";
 import { seedDatabase } from "./seed-database";
+import { createTestDatabase } from "./test-database";
 
-// PGlite is a real PostgreSQL that runs in memory, so these tests run the
-// actual migration files without needing Neon.
-const client = new PGlite();
-const db = drizzle({ client });
+let db: Awaited<ReturnType<typeof createTestDatabase>>["db"];
+let close: () => Promise<void>;
 
 beforeAll(async () => {
-  await migrate(db, { migrationsFolder: "./drizzle" });
-  await seedDatabase(db);
+  ({ db, close } = await createTestDatabase());
 }, 30_000);
 
-afterAll(() => client.close());
+afterAll(() => close());
 
 describe("database", () => {
   it("has 30 homes, six in each area", async () => {

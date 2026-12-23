@@ -72,6 +72,10 @@ function assertValid(input: MonthlyCostInput): void {
     }
   }
 
+  if (input.interestRatePercent > 100) {
+    throw new RangeError("interestRatePercent must be from 0 to 100");
+  }
+
   const minDownPayment = 100 - MORTGAGE_RULES.maxLoanPercent;
   if (
     input.downPaymentPercent < minDownPayment ||

@@ -71,6 +71,7 @@ describe("calculateMonthlyCost", () => {
     { downPaymentPercent: 9.9 },
     { downPaymentPercent: 101 },
     { interestRatePercent: -1 },
+    { interestRatePercent: 101 },
     { priceSek: Number.NaN },
   ])("rejects invalid input %o", (invalid) => {
     expect(() => calculateMonthlyCost({ ...example, ...invalid })).toThrow(
