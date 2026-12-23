@@ -42,3 +42,4 @@ next-env.d.ts
 
 # example env file has no secrets, so it may be committed
 !.env.example
+.neon
