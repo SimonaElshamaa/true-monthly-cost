@@ -16,6 +16,21 @@ npm run dev
 
 Then open http://localhost:3000.
 
+## Database
+
+The data is in PostgreSQL on Neon, with one branch for development (`dev`) and
+one for the live site (`production`). Copy `.env.example` to `.env.local`, fill
+in the connection strings for `dev`, then run:
+
+```bash
+npm run db:migrate   # creates or updates the tables
+npm run db:seed      # adds the invented homes, safe to run again
+```
+
+After changing `src/db/schema.ts`, run `npm run db:generate` to create a new
+migration file in `drizzle/`. The tests use an in-memory PostgreSQL, so they
+don't need Neon.
+
 ## Checks
 
 ```bash
